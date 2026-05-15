@@ -41,8 +41,9 @@ class Command(BaseCommand):
                 # print('data : ' + str(data))
                 # self.stdout.write(f"data {data}")
                 
-                fields = data.decode('utf-8').split('\r')
-                self.stdout.write(f"fields {fields}")
+                rows = data.decode('utf-8').split('\r')
+                for row in rows:
+                    self.stdout.write(f"ROW : {rows}")
                 if not data:
                     continue
 
