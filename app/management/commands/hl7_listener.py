@@ -43,7 +43,7 @@ class Command(BaseCommand):
                 
                 rows = data.decode('utf-8').split('\r')
                 for row in rows:
-                    self.stdout.write(f"ROW : {rows}")
+                    self.stdout.write(f"ROW : {row}")
                 if not data:
                     continue
 
