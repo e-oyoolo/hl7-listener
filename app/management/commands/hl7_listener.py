@@ -2,6 +2,7 @@
 
 import socket
 import logging
+from datetime import datetime
 from django.core.management.base import BaseCommand
 from app.models import HL7Message
 from app.hl7_utils import build_ack
@@ -117,6 +118,16 @@ class Command(BaseCommand):
 
             match segment_type:
                 case "MSH":
+                    start_date_time = segment_sections[6]
+
+                    dt = datetime.strptime(start_date_time, "%Y%m%d%H%M")
+                    date_part = dt.strftime("%Y-%m-%d")
+                    time_part = dt.strftime("%H:%M")
+
+                    t.transferring_facility_arrival_date = date_part
+                    t.transferring_facility_arrival_time = time_part
+
+                    t.ems_RF_facility_id = segment_sections[5]
                     # return {"segment": "MSH", "description": "Message Header"}
                     pass
 

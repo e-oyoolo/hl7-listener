@@ -159,6 +159,24 @@ class TraumaSuiteAdmin(admin.ModelAdmin):
         ),
 
         (
+            "Facility",
+            {
+                "fields":(
+                    ("ems_RF_facility_id"),
+                    ( 
+                        "transferring_facility_arrival_date",
+                        "transferring_facility_arrival_time",
+                    ),
+                    (
+                        "transferring_facility_departure_date",
+                        "transferring_facility_departure_time",
+                    ),
+                )
+            }
+            
+        ),
+
+        (
             "Injury Information",
             {
                 "fields": (
