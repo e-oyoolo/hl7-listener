@@ -215,7 +215,6 @@ class Command(BaseCommand):
                     t.hospital_admission_date = date_part
                     t.hospital_admission_time = time_part
 
-                    # return {"segment": "PV1", "description": "Patient Visit Information"}
                     pass
 
                 case "PV2":
