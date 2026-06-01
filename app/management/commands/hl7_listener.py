@@ -98,6 +98,31 @@ class Command(BaseCommand):
 
         return buffer
 
+    def get_admission_type_over_id(self, id):
+        admission_type = ""
+
+        match id:
+            case "B":
+                admission_type = "Obstetrics"
+            case "C":
+                admission_type = "Commercial Account"
+            case "E":
+                admission_type = "Emergency"
+            case "I":
+                admission_type = "Inpatient"
+            case "N":
+                admission_type = "Not Applicable"
+            case "O":
+                admission_type = "Outpatient"
+            case "P":
+                admission_type = "Preadmit"
+            case "R":
+                admission_type = "Recurring patient"
+            case "U":
+                admission_type = "Unknown"
+
+        return admission_type
+
     def send_mllp_message(self, client_socket, message):
         framed_message = (
             START_BLOCK +
@@ -176,6 +201,20 @@ class Command(BaseCommand):
                     pass
 
                 case "PV1":
+                    admission_id = segment_sections[2]
+                    admission_type = self.get_admission_type_over_id(admission_id)
+                    t.hospital_admission_type = admission_type
+
+                    t.HospitalAccountRecord = segment_sections[18]
+                    admission_datetime = segment_sections[43]
+
+                    dt = datetime.strptime(admission_datetime, "%Y%m%d%H%M")
+                    date_part = dt.strftime("%Y-%m-%d")
+                    time_part = dt.strftime("%H:%M")
+
+                    t.hospital_admission_date = date_part
+                    t.hospital_admission_time = time_part
+
                     # return {"segment": "PV1", "description": "Patient Visit Information"}
                     pass
 
@@ -216,6 +255,7 @@ class Command(BaseCommand):
                     pass
 
                 case "OBX":
+
                     # return {"segment": "OBX", "description": "Observation Results"}
                     pass
 
