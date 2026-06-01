@@ -181,7 +181,7 @@ class Command(BaseCommand):
                     t.home_postal_code = address_sections[4]
                     t.home_country = address_sections[5]
                     t.home_county = segment_sections[12]
-                    # t.phone_number = segment_sections[13]
+                    t.ethnicity = segment_sections[22]
                     # t.language = segment_sections[15]
                     # t.marital_status = segment_sections[16]
                     # t.religion = segment_sections[17]
@@ -205,8 +205,8 @@ class Command(BaseCommand):
                     admission_type = self.get_admission_type_over_id(admission_id)
                     t.hospital_admission_type = admission_type
 
-                    t.HospitalAccountRecord = segment_sections[18]
-                    admission_datetime = segment_sections[43]
+                    t.HospitalAccountRecord = segment_sections[19]
+                    admission_datetime = segment_sections[44]
 
                     dt = datetime.strptime(admission_datetime, "%Y%m%d%H%M")
                     date_part = dt.strftime("%Y-%m-%d")
