@@ -164,10 +164,12 @@ class Command(BaseCommand):
                     patient_id = segment_sections[2]
                     t.patient_id = patient_id
                     t.patient_no = patient_id
+                    t.system_mrn_no = segment_sections[3]
                     name = segment_sections[5]
                     name_sections = name.split('^')
                     t.last_name = name_sections[0]
-                    
+                    t.StateTraumaNumber = segment_sections[3]
+                    t.HospitalSystemTraumaNumber = segment_sections[3]
                     t.first_name = name_sections[1]
                     t.middle_name = name_sections[2]
                     suffix = name_sections[3]
@@ -204,6 +206,7 @@ class Command(BaseCommand):
                     admission_id = segment_sections[2]
                     admission_type = self.get_admission_type_over_id(admission_id)
                     t.hospital_admission_type = admission_type
+                    t.visit_id = segment_sections[19]
 
                     t.HospitalAccountRecord = segment_sections[19]
                     admission_datetime = segment_sections[44]
@@ -214,6 +217,10 @@ class Command(BaseCommand):
 
                     t.hospital_admission_date = date_part
                     t.hospital_admission_time = time_part
+                    t.hospital_arrival_date = date_part
+                    t.hospital_arrival_time = time_part
+
+                    t.ed_discharge_disposition = segment_sections[36] if segment_sections[19] is not None else ""
 
                     pass
 
